@@ -1,1 +1,109 @@
-<p>info-section works!</p>
+<section class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 mb-4">
+        <lucide-icon [img]="Info" class="w-8 h-8 text-white" />
+      </div>
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+        ¿Cómo funciona este análisis?
+      </h2>
+    </div>
+
+    <!-- Main Card -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+      <div class="prose prose-lg max-w-none">
+        <p class="text-gray-700 leading-relaxed mb-6">
+          Nuestro sistema recopila y analiza datos en tiempo real de múltiples fuentes públicas
+          confiables para evaluar los riesgos ambientales y de salud en tu ubicación. Utilizamos
+          APIs especializadas que proporcionan información sobre:
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-6 my-8">
+          <!-- OpenAQ -->
+          <div class="flex flex-col items-center text-center">
+            <div class="p-3 rounded-xl bg-blue-50 mb-3">
+              <lucide-icon [img]="Database" class="w-6 h-6 text-blue-600" />
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">OpenAQ</h4>
+            <p class="text-sm text-gray-600">
+              Datos de calidad del aire y contaminación atmosférica
+            </p>
+          </div>
+
+          <!-- Open-Meteo -->
+          <div class="flex flex-col items-center text-center">
+            <div class="p-3 rounded-xl bg-blue-50 mb-3">
+              <lucide-icon [img]="TrendingUp" class="w-6 h-6 text-blue-600" />
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">Open-Meteo</h4>
+            <p class="text-sm text-gray-600">
+              Información meteorológica y condiciones climáticas
+            </p>
+          </div>
+
+          <!-- disease.sh -->
+          <div class="flex flex-col items-center text-center">
+            <div class="p-3 rounded-xl bg-blue-50 mb-3">
+              <lucide-icon [img]="Activity" class="w-6 h-6 text-blue-600" />
+            </div>
+            <h4 class="font-semibold text-gray-900 mb-2">disease.sh</h4>
+            <p class="text-sm text-gray-600">
+              Estadísticas de salud pública y epidemiología
+            </p>
+          </div>
+        </div>
+
+        <p class="text-gray-700 leading-relaxed">
+          Los datos se procesan mediante algoritmos científicamente validados que correlacionan
+          factores ambientales con indicadores de salud pública, generando una evaluación integral
+          del riesgo en tu área.
+        </p>
+      </div>
+    </div>
+
+    <!-- Risk Legend -->
+    <div class="bg-white rounded-2xl shadow-xl p-8">
+      <h3 class="text-2xl font-semibold text-gray-900 mb-6 text-center">
+        Interpretación de Niveles de Riesgo
+      </h3>
+
+      <div class="space-y-4">
+        <!-- Verde -->
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-emerald-50 border-l-4 border-emerald-500">
+          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-emerald-500 mt-1"></div>
+          <div>
+            <h4 class="font-semibold text-emerald-900 mb-1">Verde = Bajo</h4>
+            <p class="text-emerald-800 text-sm">
+              Condiciones favorables. No se requieren precauciones especiales. Seguro para toda la población.
+            </p>
+          </div>
+        </div>
+
+        <!-- Amarillo -->
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 border-l-4 border-amber-500">
+          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-amber-500 mt-1"></div>
+          <div>
+            <h4 class="font-semibold text-amber-900 mb-1">Amarillo = Medio</h4>
+            <p class="text-amber-800 text-sm">
+              Precaución moderada. Grupos sensibles deben limitar actividades prolongadas al exterior.
+            </p>
+          </div>
+        </div>
+
+        <!-- Rojo -->
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-red-50 border-l-4 border-red-500">
+          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-red-500 mt-1"></div>
+          <div>
+            <h4 class="font-semibold text-red-900 mb-1">Rojo = Alto</h4>
+            <p class="text-red-800 text-sm">
+              Riesgo significativo. Toda la población debe evitar exposición prolongada. Consultar recomendaciones de salud.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

@@ -1,1 +1,78 @@
-<p>location-section works!</p>
+<section id="location-section" class="container mx-auto px-6 py-16 lg:py-24">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- Title -->
+    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-8 text-center">
+      Selecciona tu ubicación
+    </h2>
+
+    <!-- Search Form -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row gap-4">
+
+          <!-- Input -->
+          <div class="flex-1 relative">
+            <lucide-icon
+              [img]="MapPin"
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"
+            />
+            <input
+              type="text"
+              [(ngModel)]="location"
+              (ngModelChange)="locationChange.emit($event)"
+              placeholder="Ingresa tu ciudad..."
+              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-lg transition-colors"
+            />
+          </div>
+
+          <!-- Buscar -->
+          <button
+            type="button"
+            (click)="handleSubmit()"
+            class="px-8 py-4 bg-emerald-500 text-white rounded-xl font-semibold hover:bg-emerald-600 transition-colors flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
+          >
+            <lucide-icon [img]="Search" class="w-5 h-5" />
+            Buscar
+          </button>
+        </div>
+
+        <!-- Ubicación actual -->
+        <div class="flex justify-center">
+          <button
+            type="button"
+            (click)="handleUseCurrentLocation()"
+            class="flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-medium transition-colors"
+          >
+            <lucide-icon [img]="Navigation" class="w-5 h-5" />
+            Usar mi ubicación actual
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Preview -->
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+      <div class="relative h-64 lg:h-96 bg-gradient-to-br from-emerald-50 to-teal-50 flex items-center justify-center">
+
+        <!-- Background SVG -->
+        <div class="absolute inset-0 opacity-10">
+          <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0,50 Q25,30 50,50 T100,50 L100,100 L0,100 Z" fill="currentColor" class="text-emerald-400" />
+          </svg>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center">
+          <lucide-icon [img]="MapPin" class="w-16 h-16 text-emerald-400 mx-auto mb-4" />
+          <p class="text-gray-500 text-lg">Vista previa del mapa interactivo</p>
+          @if (location) {
+            <p class="text-emerald-600 font-semibold mt-2 text-xl">{{ location }}</p>
+          }
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

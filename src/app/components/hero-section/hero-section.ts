@@ -1,11 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { LucideAngularModule, Leaf } from 'lucide-angular';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [],
+  standalone: true,
+  imports: [LucideAngularModule],
   templateUrl: './hero-section.html',
-  styleUrl: './hero-section.scss',
 })
-export class HeroSection {
+export class HeroSectionComponent {
+  @Output() analyze = new EventEmitter<void>();
 
+  readonly Leaf = Leaf;
+
+  onAnalyze(): void {
+    this.analyze.emit();
+  }
 }

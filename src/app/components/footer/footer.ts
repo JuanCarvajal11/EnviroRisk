@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
+import { LucideAngularModule, Database, Shield, GraduationCap } from 'lucide-angular';
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  standalone: true,
+  imports: [LucideAngularModule],
   templateUrl: './footer.html',
-  styleUrl: './footer.scss',
 })
-export class Footer {
-
+export class FooterComponent {
+  readonly Database = Database;
+  readonly Shield = Shield;
+  readonly GraduationCap = GraduationCap;
 }

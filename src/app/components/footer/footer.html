@@ -1,1 +1,63 @@
-<p>footer works!</p>
+<footer class="bg-gradient-to-b from-slate-900 to-slate-950 text-white py-12 lg:py-16">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Data Sources -->
+      <div class="mb-8">
+        <div class="flex items-center gap-2 mb-4">
+          <lucide-icon [img]="Database" class="w-5 h-5 text-emerald-400" />
+          <h3 class="text-lg font-semibold">Fuentes de Datos</h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-300">
+          <div class="flex flex-col gap-1">
+            <span class="font-medium text-white">OpenAQ</span>
+            <span class="text-xs">Calidad del aire global</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-medium text-white">Open-Meteo</span>
+            <span class="text-xs">Datos meteorológicos</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-medium text-white">disease.sh</span>
+            <span class="text-xs">Estadísticas de salud pública</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 pt-8">
+
+        <!-- Disclaimer -->
+        <div class="mb-6">
+          <div class="flex items-start gap-3 mb-3">
+            <lucide-icon [img]="Shield" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+            <div>
+              <h3 class="font-semibold mb-2">Aviso Legal</h3>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Esta herramienta tiene fines educativos e informativos. Los datos presentados
+                provienen de fuentes públicas y pueden variar en precisión y actualización. No
+                sustituye el consejo médico profesional ni las alertas oficiales de salud pública.
+                Ante cualquier emergencia o síntoma de salud, consulte a profesionales médicos
+                y autoridades sanitarias locales.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic Attribution -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6 border-t border-gray-700">
+          <div class="flex items-center gap-2">
+            <lucide-icon [img]="GraduationCap" class="w-5 h-5 text-emerald-400" />
+            <span class="text-sm">
+              <span class="font-semibold">Universidad Autónoma de Manizales</span>
+              <span class="text-gray-400 ml-2">© 2026</span>
+            </span>
+          </div>
+          <div class="text-sm text-gray-400">
+            Proyecto de investigación en salud ambiental
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</footer>

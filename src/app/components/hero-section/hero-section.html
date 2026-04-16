@@ -1,1 +1,35 @@
-<p>hero-section works!</p>
+<section class="container mx-auto px-6 py-20 lg:py-32">
+  <div class="flex flex-col lg:flex-row items-center gap-12 max-w-6xl mx-auto">
+
+    <!-- Icon/Illustration -->
+    <div class="flex-shrink-0">
+      <div class="w-40 h-40 lg:w-56 lg:h-56 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-2xl">
+        <lucide-icon
+          [img]="Leaf"
+          class="w-24 h-24 lg:w-32 lg:h-32 text-white"
+          [strokeWidth]="1.5"
+        />
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 text-center lg:text-left">
+      <h1 class="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+        ¿Tu entorno está afectando tu salud?
+      </h1>
+      <p class="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl">
+        Analiza los riesgos ambientales y de salud en tu ubicación. Obtén información sobre
+        la calidad del aire, condiciones climáticas y riesgos de salud pública basados en
+        datos científicos en tiempo real.
+      </p>
+      <button
+        (click)="onAnalyze()"
+        class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+      >
+        <lucide-icon [img]="Leaf" class="w-5 h-5" />
+        Analizar mi ubicación
+      </button>
+    </div>
+
+  </div>
+</section>

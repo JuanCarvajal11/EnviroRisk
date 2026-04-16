@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
+import { LucideAngularModule, Info, Database, TrendingUp, Activity } from 'lucide-angular';
 
 @Component({
   selector: 'app-info-section',
-  imports: [],
+  standalone: true,
+  imports: [LucideAngularModule],
   templateUrl: './info-section.html',
-  styleUrl: './info-section.scss',
 })
-export class InfoSection {
-
+export class InfoSectionComponent {
+  readonly Info = Info;
+  readonly Database = Database;
+  readonly TrendingUp = TrendingUp;
+  readonly Activity = Activity;
 }

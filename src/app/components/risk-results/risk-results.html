@@ -1,1 +1,110 @@
-<p>risk-results works!</p>
+<section id="results" class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Risk Level Indicator -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+        Resultados del Análisis
+      </h2>
+
+      @if (location) {
+        <p class="text-xl text-gray-600 mb-8">Ubicación: {{ location }}</p>
+      }
+
+      <!-- Risk Scale Card -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 max-w-2xl mx-auto">
+        <div class="flex items-center justify-center gap-4 mb-6">
+          <lucide-icon [img]="config.icon" [class]="'w-12 h-12 ' + config.textColor" />
+          <div>
+            <p class="text-sm text-gray-500 uppercase tracking-wide">Nivel de Riesgo</p>
+            <p [class]="'text-3xl font-bold ' + config.textColor">{{ config.text }}</p>
+          </div>
+        </div>
+
+        <!-- Visual Scale -->
+        <div class="relative h-4 bg-gray-100 rounded-full overflow-hidden">
+          <div class="absolute inset-0 flex">
+            <div class="flex-1 bg-gradient-to-r from-emerald-500 to-green-600"></div>
+            <div class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600"></div>
+            <div class="flex-1 bg-gradient-to-r from-red-500 to-rose-600"></div>
+          </div>
+          <div
+            [class]="'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-white rounded-full border-4 shadow-lg transition-all ' + config.borderColor"
+            [ngStyle]="{ left: indicatorLeft }"
+          ></div>
+        </div>
+
+        <div class="flex justify-between text-sm text-gray-600 mt-2">
+          <span>Bajo</span>
+          <span>Medio</span>
+          <span>Alto</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Information Cards -->
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Air Quality Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
+            <lucide-icon [img]="Wind" class="w-6 h-6 text-white" />
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">Calidad del Aire</h3>
+        </div>
+        <div class="space-y-3">
+          <div [class]="'text-4xl font-bold ' + config.textColor">
+            {{ data.airQuality.value }}
+          </div>
+          <p class="text-gray-600">{{ data.airQuality.index }}</p>
+          <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
+            {{ data.airQuality.label }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Climate Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
+            <lucide-icon [img]="CloudRain" class="w-6 h-6 text-white" />
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">Condiciones Climáticas</h3>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-baseline gap-2">
+            <span [class]="'text-4xl font-bold ' + config.textColor">
+              {{ data.climate.temp }}
+            </span>
+            <span class="text-gray-600 text-lg">/ {{ data.climate.humidity }}</span>
+          </div>
+          <p class="text-gray-600">Temperatura / Humedad</p>
+          <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
+            {{ data.climate.label }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Health Risk Card -->
+      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <div class="flex items-center gap-3 mb-4">
+          <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
+            <lucide-icon [img]="Activity" class="w-6 h-6 text-white" />
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">Riesgo de Salud Pública</h3>
+        </div>
+        <div class="space-y-3">
+          <div [class]="'text-4xl font-bold ' + config.textColor">
+            {{ data.health.cases }}
+          </div>
+          <p class="text-gray-600">Casos reportados / Tendencia: {{ data.health.trend }}</p>
+          <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
+            {{ data.health.label }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
