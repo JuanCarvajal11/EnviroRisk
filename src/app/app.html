@@ -1,6 +1,55 @@
-<app-hero-section></app-hero-section>
-<app-location-section></app-location-section>
-<app-info-section></app-info-section>
-<app-recommendations></app-recommendations>
-<app-risk-results></app-risk-results>
-<app-footer></app-footer>
+<app-hero-section (analyze)="scrollToLocation()" />
+
+<app-location-section
+  (analyze)="onAnalyze($event)"
+  (useCurrentLocation)="onUseCurrentLocation()"
+/>
+
+<!-- Estado: cargando -->
+@if (riskService.isLoading()) {
+  <div class="flex flex-col items-center justify-center py-24 gap-4">
+    <div class="w-14 h-14 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+    <p class="text-gray-500 text-lg">Analizando tu ubicación...</p>
+  </div>
+}
+
+<!-- Estado: error -->
+@if (riskService.hasError()) {
+  <div class="container mx-auto px-6 py-8">
+    <div class="max-w-2xl mx-auto bg-red-50 border border-red-200 rounded-xl p-6 text-center">
+      <p class="text-red-700 font-medium">{{ riskService.errorMessage() }}</p>
+      <button
+        (click)="riskService.reset()"
+        class="mt-4 px-6 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors"
+      >
+        Intentar de nuevo
+      </button>
+    </div>
+  </div>
+}
+
+<!-- Estado: sin datos -->
+@if (riskService.state() === 'noData') {
+  <div class="container mx-auto px-6 py-8">
+    <div class="max-w-2xl mx-auto bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
+      <p class="text-amber-700 font-medium">
+        No encontramos datos ambientales para esta ubicación. Intenta con otra ciudad.
+      </p>
+    </div>
+  </div>
+}
+
+<!-- Estado: resultados -->
+@if (riskService.hasResult() && riskService.result()!.airQuality) {
+  <app-risk-results
+    [riskLevel]="riskService.result()!.level"
+    [location]="riskService.locationLabel()"
+    [airQuality]="riskService.result()!.airQuality"
+    [climate]="riskService.result()!.climate"
+    [health]="riskService.result()!.health"
+  />
+  <app-recommendations [riskLevel]="riskService.result()!.level" />
+}
+
+<app-info-section />
+<app-footer />

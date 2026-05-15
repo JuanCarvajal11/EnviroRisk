@@ -6,6 +6,7 @@ import {
   AlertTriangle, CheckCircle, AlertCircle,
   LucideIconData
 } from 'lucide-angular';
+import { AirQualityData, ClimateData, HealthData } from '../../models/risk.models';
 
 type RiskLevel = 'low' | 'medium' | 'high';
 
@@ -16,12 +17,6 @@ interface RiskConfig {
   textColor: string;
   bgLight: string;
   borderColor: string;
-}
-
-interface MockData {
-  airQuality: { value: number; label: string; index: string };
-  climate: { temp: string; humidity: string; label: string };
-  health: { cases: number; trend: string; label: string };
 }
 
 const RISK_CONFIG: Record<RiskLevel, RiskConfig> = {
@@ -51,24 +46,6 @@ const RISK_CONFIG: Record<RiskLevel, RiskConfig> = {
   },
 };
 
-const MOCK_DATA: Record<RiskLevel, MockData> = {
-  low: {
-    airQuality: { value: 42, label: 'Buena', index: 'ICA: 42' },
-    climate: { temp: '22°C', humidity: '65%', label: 'Favorable' },
-    health: { cases: 12, trend: 'Estable', label: 'Bajo riesgo' },
-  },
-  medium: {
-    airQuality: { value: 88, label: 'Moderada', index: 'ICA: 88' },
-    climate: { temp: '28°C', humidity: '82%', label: 'Precaución' },
-    health: { cases: 45, trend: 'Aumentando', label: 'Vigilancia' },
-  },
-  high: {
-    airQuality: { value: 165, label: 'Pobre', index: 'ICA: 165' },
-    climate: { temp: '32°C', humidity: '90%', label: 'Riesgo' },
-    health: { cases: 98, trend: 'Alto', label: 'Alerta' },
-  },
-};
-
 const INDICATOR_LEFT: Record<RiskLevel, string> = {
   low: '16.67%',
   medium: '50%',
@@ -84,18 +61,28 @@ const INDICATOR_LEFT: Record<RiskLevel, string> = {
 export class RiskResultsComponent implements OnChanges {
   @Input() riskLevel: RiskLevel = 'low';
   @Input() location = '';
+  @Input() airQuality: AirQualityData = {
+    pm25: 0, pm10: 0, co: 0, no2: 0,
+    ica: 0, label: '...', index: 'ICA: 0'
+  };
+  @Input() climate: ClimateData = {
+    rawTemp: 0, rawHumidity: 0, precipitation: 0,
+    temp: '...', humidity: '...', label: '...'
+  };
+  @Input() health: HealthData = {
+    cases: 0, deaths: 0, recovered: 0,
+    trend: '...', label: '...'
+  };
 
   readonly Wind = Wind;
   readonly CloudRain = CloudRain;
   readonly Activity = Activity;
 
-  config!: RiskConfig;
-  data!: MockData;
-  indicatorLeft!: string;
+  config: RiskConfig = RISK_CONFIG['low'];
+  indicatorLeft: string = '16.67%';
 
   ngOnChanges(): void {
     this.config = RISK_CONFIG[this.riskLevel];
-    this.data = MOCK_DATA[this.riskLevel];
     this.indicatorLeft = INDICATOR_LEFT[this.riskLevel];
   }
 }

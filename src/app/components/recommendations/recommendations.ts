@@ -67,7 +67,7 @@ const RECOMMENDATIONS: Record<RiskLevel, Recommendation[]> = {
 @Component({
   selector: 'app-recommendations',
   standalone: true,
-  imports: [LucideAngularModule, NgFor],
+  imports: [LucideAngularModule],
   templateUrl: './recommendations.html',
 })
 export class RecommendationsComponent implements OnChanges {
