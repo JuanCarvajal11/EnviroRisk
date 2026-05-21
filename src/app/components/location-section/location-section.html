@@ -1,50 +1,51 @@
 <section id="location-section" class="container mx-auto px-6 py-16 lg:py-24">
   <div class="max-w-4xl mx-auto">
 
-    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-8 text-center">
+    <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-8 text-center">
       Selecciona tu ubicación
     </h2>
 
-    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 mb-8 transition-colors duration-300">
       <div class="space-y-6">
 
-        <!-- Input manual -->
-        <div class="flex flex-col sm:flex-row gap-4">
-          <div class="flex-1 relative">
-            <lucide-icon [img]="MapPin" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-            <input type="text" [(ngModel)]="location" placeholder="Ingresa tu ciudad..."
-              class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-lg transition-colors" />
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Input manual -->
+          <div class="flex flex-col gap-2">
+            <label for="manual-location" class="text-sm font-semibold text-gray-700 dark:text-slate-300 ml-1">Buscar por nombre</label>
+            <div class="flex relative shadow-sm p-4">
+              <lucide-icon [img]="Search" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 z-10 pointer-events-none" />
+              <input id="manual-location" type="text" [(ngModel)]="location" placeholder="Ej: Madrid, España" aria-label="Ingresar ciudad manualmente"
+                class="w-full pl-12 pr-4 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-l-xl focus:border-emerald-500 focus:outline-none transition-colors text-gray-800 dark:text-white bg-white dark:bg-slate-700 focus-visible:ring-2 focus-visible:ring-emerald-500" />
+              <button type="button" (click)="handleSubmit()" aria-label="Buscar ubicación ingresada"
+                class="px-6 py-3.5 bg-emerald-500 text-white rounded-r-xl font-semibold hover:bg-emerald-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800">
+                Buscar
+              </button>
+            </div>
           </div>
-          <button type="button" (click)="handleSubmit()"
-            class="px-8 py-4 bg-emerald-500 text-white rounded-xl font-semibold hover:bg-emerald-600 transition-colors flex items-center justify-center gap-2 shadow-md hover:shadow-lg">
-            <lucide-icon [img]="Search" class="w-5 h-5" />
-            Buscar
-          </button>
-        </div>
 
-        <!-- Separador -->
-        <div class="flex items-center gap-4">
-          <div class="flex-1 h-px bg-gray-200"></div>
-          <span class="text-sm text-gray-400">o elige una ciudad</span>
-          <div class="flex-1 h-px bg-gray-200"></div>
-        </div>
-
-        <!-- Select ciudades -->
-        <div class="relative">
-          <lucide-icon [img]="MapPin" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <select (change)="onCitySelect($any($event.target).value)"
-            class="w-full pl-12 pr-4 py-4 border-2 border-gray-200 rounded-xl focus:border-emerald-500 focus:outline-none text-lg transition-colors appearance-none bg-white cursor-pointer">
-            <option value="">🇨🇴 Ciudades principales de Colombia...</option>
-            @for (city of cities; track city.name) {
-            <option [value]="city.name">{{ city.label }}</option>
-            }
-          </select>
+          <!-- Select ciudades -->
+          <div class="flex flex-col gap-2">
+            <label for="city-select" class="text-sm font-semibold text-gray-700 dark:text-slate-300 ml-1">Ciudades principales</label>
+            <div class="relative shadow-sm p-4">
+              <lucide-icon [img]="MapPin" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 z-10 pointer-events-none" />
+              <select id="city-select" (change)="onCitySelect($any($event.target).value)" aria-label="Seleccionar ciudad predeterminada"
+                class="w-full pl-12 pr-10 py-3.5 border-2 border-gray-200 dark:border-slate-600 rounded-xl focus:border-emerald-500 focus:outline-none transition-colors appearance-none bg-white dark:bg-slate-700 cursor-pointer hover:border-emerald-300 text-gray-800 dark:text-white focus-visible:ring-2 focus-visible:ring-emerald-500">
+                <option value="">Selecciona una ciudad...</option>
+                @for (city of cities; track city.name) {
+                <option [value]="city.name">{{ city.label }}</option>
+                }
+              </select>
+              <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-gray-500 dark:text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Ubicación actual -->
-        <div class="flex justify-center">
-          <button type="button" (click)="handleUseCurrentLocation()"
-            class="flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-medium transition-colors">
+        <div class="flex justify-center pt-4">
+          <button type="button" (click)="handleUseCurrentLocation()" aria-label="Usar mi ubicación actual"
+            class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 font-semibold transition-all duration-200 px-6 py-3 bg-emerald-50 dark:bg-emerald-900/30 rounded-full hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800 shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800">
             <lucide-icon [img]="Navigation" class="w-5 h-5" />
             Usar mi ubicación actual
           </button>
@@ -55,14 +56,14 @@
 
     <!-- Map Preview -->
     <!-- Mapa interactivo -->
-    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl overflow-hidden transition-colors duration-300">
       <div class="px-6 pt-6 pb-2">
-        <p class="text-sm text-gray-500 flex items-center gap-2">
+        <p class="text-sm text-gray-500 dark:text-slate-400 flex items-center gap-2" aria-live="polite">
           <lucide-icon [img]="MapPin" class="w-4 h-4 text-emerald-500" />
           Haz clic en el mapa para seleccionar una ubicación y analizarla
         </p>
       </div>
-      <div id="map" style="height: 400px; width: 100%;"></div>
+      <div id="map" class="h-[400px] w-full" aria-label="Mapa interactivo para seleccionar ubicación" role="application"></div>
     </div>
 
   </div>
