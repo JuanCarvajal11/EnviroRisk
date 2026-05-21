@@ -1,42 +1,56 @@
-<section id="results" class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+<section id="results" class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 transition-colors duration-300">
   <div class="max-w-6xl mx-auto">
 
     <!-- Risk Level Indicator -->
     <div class="text-center mb-12">
-      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-        Resultados del Análisis
-      </h2>
+      <div class="flex items-center justify-center gap-4 mb-6">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white">
+          Resultados del Análisis
+        </h2>
+        <button (click)="speakResults()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500" aria-label="Escuchar resultados en voz alta" title="Escuchar resultados">
+          <lucide-icon [img]="Volume2" class="w-6 h-6" />
+        </button>
+      </div>
 
       @if (location) {
-        <p class="text-xl text-gray-600 mb-8">Ubicación: {{ location }}</p>
+        <p class="text-xl text-gray-600 dark:text-slate-300 mb-8">Ubicación: {{ location }}</p>
       }
 
-      <div class="bg-white rounded-2xl shadow-xl p-8 mb-8 max-w-2xl mx-auto">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 mb-8 max-w-2xl mx-auto transition-colors duration-300">
         <div class="flex items-center justify-center gap-4 mb-6">
           <lucide-icon [img]="config.icon" [class]="'w-12 h-12 ' + config.textColor" />
           <div>
-            <p class="text-sm text-gray-500 uppercase tracking-wide">Nivel de Riesgo</p>
+            <p class="text-sm text-gray-500 dark:text-slate-400 uppercase tracking-wide">Nivel de Riesgo</p>
             <p [class]="'text-3xl font-bold ' + config.textColor">{{ config.text }}</p>
           </div>
         </div>
 
-        <!-- Visual Scale -->
-        <div class="relative h-4 bg-gray-100 rounded-full overflow-hidden">
+        <!-- Visual Scale (with color blind patterns) -->
+        <div class="relative h-6 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden" aria-hidden="true">
           <div class="absolute inset-0 flex">
-            <div class="flex-1 bg-gradient-to-r from-emerald-500 to-green-600"></div>
-            <div class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600"></div>
-            <div class="flex-1 bg-gradient-to-r from-red-500 to-rose-600"></div>
+            <div class="flex-1 bg-emerald-500" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);"></div>
+            <div class="flex-1 bg-amber-500" style="background-image: repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.1) 20px);"></div>
+            <div class="flex-1 bg-red-500" style="background-image: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(0,0,0,0.15) 10px, rgba(0,0,0,0.15) 20px);"></div>
           </div>
           <div
-            [class]="'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 bg-white rounded-full border-4 shadow-lg transition-all ' + config.borderColor"
+            [class]="'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full border-4 shadow-lg transition-all ' + config.borderColor"
             [ngStyle]="{ left: indicatorLeft }"
           ></div>
         </div>
 
-        <div class="flex justify-between text-sm text-gray-600 mt-2">
-          <span>Bajo</span>
-          <span>Medio</span>
-          <span>Alto</span>
+        <div class="flex justify-between text-sm text-gray-600 dark:text-slate-400 mt-4 px-4">
+          <div class="flex flex-col items-center gap-1">
+            <lucide-icon [img]="CheckCircle" class="w-4 h-4 text-emerald-500" />
+            <span>Bajo</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <lucide-icon [img]="AlertCircle" class="w-4 h-4 text-amber-500" />
+            <span>Medio</span>
+          </div>
+          <div class="flex flex-col items-center gap-1">
+            <lucide-icon [img]="AlertTriangle" class="w-4 h-4 text-red-500" />
+            <span>Alto</span>
+          </div>
         </div>
       </div>
     </div>
@@ -45,61 +59,117 @@
     <div class="grid md:grid-cols-3 gap-6">
 
       <!-- Air Quality Card -->
-      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 flex flex-col">
         <div class="flex items-center gap-3 mb-4">
           <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
             <lucide-icon [img]="Wind" class="w-6 h-6 text-white" />
           </div>
-          <h3 class="text-xl font-semibold text-gray-900">Calidad del Aire</h3>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Calidad del Aire</h3>
         </div>
-        <div class="space-y-3">
+        <div class="space-y-3 flex-grow">
           <div [class]="'text-4xl font-bold ' + config.textColor">
             {{ airQuality.ica }}
           </div>
-          <p class="text-gray-600">{{ airQuality.index }}</p>
+          <p class="text-gray-600 dark:text-slate-300">{{ airQuality.index }}</p>
           <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
             {{ airQuality.label }}
           </div>
         </div>
+        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-slate-700 grid grid-cols-2 gap-4 text-sm">
+          <div class="flex flex-col group cursor-help" title="Material particulado fino (menor a 2.5 micras). Penetran profundamente en los pulmones.">
+            <span class="text-gray-500 dark:text-slate-400 border-b border-dotted border-gray-400 w-fit">PM2.5</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ airQuality.pm25 }} µg/m³</span>
+          </div>
+          <div class="flex flex-col group cursor-help" title="Material particulado (menor a 10 micras). Polvo, polen, moho.">
+            <span class="text-gray-500 dark:text-slate-400 border-b border-dotted border-gray-400 w-fit">PM10</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ airQuality.pm10 }} µg/m³</span>
+          </div>
+          <div class="flex flex-col group cursor-help" title="Monóxido de Carbono. Gas tóxico producto de la combustión.">
+            <span class="text-gray-500 dark:text-slate-400 border-b border-dotted border-gray-400 w-fit">CO</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ airQuality.co }} µg/m³</span>
+          </div>
+          <div class="flex flex-col group cursor-help" title="Dióxido de Nitrógeno. Gas emitido por vehículos e industrias.">
+            <span class="text-gray-500 dark:text-slate-400 border-b border-dotted border-gray-400 w-fit">NO2</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ airQuality.no2 }} µg/m³</span>
+          </div>
+        </div>
+
+        <!-- Interactive Radar Chart -->
+        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-slate-700">
+          <div class="relative w-full h-48">
+            <canvas #airChart></canvas>
+          </div>
+        </div>
+
       </div>
 
       <!-- Climate Card -->
-      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 flex flex-col">
         <div class="flex items-center gap-3 mb-4">
           <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
             <lucide-icon [img]="CloudRain" class="w-6 h-6 text-white" />
           </div>
-          <h3 class="text-xl font-semibold text-gray-900">Condiciones Climáticas</h3>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Condiciones Climáticas</h3>
         </div>
-        <div class="space-y-3">
+        <div class="space-y-3 flex-grow">
           <div class="flex items-baseline gap-2">
             <span [class]="'text-4xl font-bold ' + config.textColor">
               {{ climate.temp }}
             </span>
-            <span class="text-gray-600 text-lg">/ {{ climate.humidity }}</span>
+            <span class="text-gray-600 dark:text-slate-300 text-lg">/ {{ climate.humidity }}</span>
           </div>
-          <p class="text-gray-600">Temperatura / Humedad</p>
+          <p class="text-gray-600 dark:text-slate-300">Temperatura / Humedad</p>
           <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
             {{ climate.label }}
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-slate-700 grid grid-cols-2 gap-2 text-sm">
+          <div class="flex flex-col">
+            <span class="text-gray-500 dark:text-slate-400">Precipitación</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ climate.precipitation }} mm</span>
+          </div>
+        </div>
+        
+        <!-- Interactive Bar Chart -->
+        <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
+          <div class="relative w-full h-32">
+            <canvas #climateChart></canvas>
           </div>
         </div>
       </div>
 
       <!-- Health Card -->
-      <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+      <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 flex flex-col">
         <div class="flex items-center gap-3 mb-4">
           <div [class]="'p-3 rounded-xl bg-gradient-to-br ' + config.bgGradient">
             <lucide-icon [img]="Activity" class="w-6 h-6 text-white" />
           </div>
-          <h3 class="text-xl font-semibold text-gray-900">Riesgo de Salud Pública</h3>
+          <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Riesgo de Salud Pública</h3>
         </div>
-        <div class="space-y-3">
+        <div class="space-y-3 flex-grow">
           <div [class]="'text-4xl font-bold ' + config.textColor">
             {{ health.cases }}
           </div>
-          <p class="text-gray-600">Casos activos / Tendencia: {{ health.trend }}</p>
+          <p class="text-gray-600 dark:text-slate-300">Casos activos / Tendencia: {{ health.trend }}</p>
           <div [class]="'inline-block px-3 py-1 rounded-full text-sm font-medium ' + config.bgLight + ' ' + config.textColor">
             {{ health.label }}
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-slate-700 grid grid-cols-2 gap-2 text-sm">
+          <div class="flex flex-col">
+            <span class="text-gray-500 dark:text-slate-400">Recuperados</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ health.recovered | number }}</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-gray-500 dark:text-slate-400">Fallecidos</span>
+            <span class="font-medium text-gray-900 dark:text-white">{{ health.deaths | number }}</span>
+          </div>
+        </div>
+
+        <!-- Interactive Doughnut Chart -->
+        <div class="mt-4 pt-4 border-t border-gray-100 dark:border-slate-700">
+          <div class="relative w-full h-32">
+            <canvas #healthChart></canvas>
           </div>
         </div>
       </div>

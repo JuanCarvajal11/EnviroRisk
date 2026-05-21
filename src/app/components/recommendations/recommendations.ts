@@ -13,53 +13,53 @@ interface Recommendation {
 const RECOMMENDATIONS: Record<RiskLevel, Recommendation[]> = {
   low: [
     {
-      icon: Heart,
-      title: 'Mantén tus actividades normales',
-      description: 'Las condiciones ambientales son favorables. Continúa con tus actividades al aire libre sin restricciones.',
+      icon: Activity,
+      title: 'Actividades aeróbicas óptimas',
+      description: 'Los bajos niveles de material particulado y gases permiten realizar ejercicio cardiovascular exigente al aire libre sin comprometer la capacidad pulmonar.',
     },
     {
-      icon: Activity,
-      title: 'Ejercicio al aire libre',
-      description: 'Es un buen momento para realizar actividades físicas al exterior. La calidad del aire es óptima.',
+      icon: Home,
+      title: 'Ventilación estratégica',
+      description: 'Aprovecha la buena calidad del aire exterior para abrir ventanas y renovar el oxígeno en espacios cerrados, diluyendo posibles patógenos interiores.',
     },
     {
       icon: Shield,
-      title: 'Prevención general',
-      description: 'Mantén hábitos saludables y monitorea regularmente las condiciones ambientales de tu zona.',
+      title: 'Prevención diaria estándar',
+      description: 'El riesgo de afecciones respiratorias o transmisión viral es mínimo. Mantén tu esquema de hidratación y rutinas de higiene habituales.',
     },
   ],
   medium: [
     {
-      icon: Shield,
-      title: 'Precaución moderada',
-      description: 'Reduce el tiempo prolongado al aire libre, especialmente durante las horas pico de contaminación.',
+      icon: Heart,
+      title: 'Restricción para grupos sensibles',
+      description: 'Personas con asma, EPOC, niños y adultos mayores deben reducir esfuerzos físicos prolongados al aire libre. Prioriza rutinas en interiores.',
     },
     {
-      icon: Heart,
-      title: 'Grupos sensibles',
-      description: 'Niños, adultos mayores y personas con condiciones respiratorias deben limitar actividades exteriores intensas.',
+      icon: Shield,
+      title: 'Uso de mascarilla profiláctica',
+      description: 'Considera el uso de mascarilla N95 si transitas cerca de avenidas principales o si detectas irritación ocular y garganta seca.',
     },
     {
       icon: Home,
-      title: 'Ventilación controlada',
-      description: 'Ventila tu hogar durante las horas de menor contaminación, preferiblemente en la mañana temprano.',
+      title: 'Control de ambiente interior',
+      description: 'Evita ventilar tu hogar durante horas pico de tráfico. Utiliza extractores al cocinar para no sumar macropartículas al ambiente cerrado.',
     },
   ],
   high: [
     {
+      icon: Activity,
+      title: 'Suspensión de actividad exterior',
+      description: 'La toxicidad del aire o el nivel epidemiológico representan un riesgo crítico. Suspende ejercicios y esfuerzos físicos fuera de casa inmediatamente.',
+    },
+    {
       icon: Shield,
-      title: 'Evita exposición prolongada',
-      description: 'Limita significativamente las actividades al aire libre. Permanece en interiores el mayor tiempo posible.',
+      title: 'Aislamiento y barreras físicas',
+      description: 'Uso imperativo de respiradores N95/FFP2 en exteriores (las mascarillas de tela no filtran PM2.5). Sella rendijas si hay presencia de smog severo.',
     },
     {
       icon: Heart,
-      title: 'Protección prioritaria',
-      description: 'Usa mascarilla al salir, especialmente si perteneces a grupos vulnerables. Consulta a tu médico ante síntomas.',
-    },
-    {
-      icon: Home,
-      title: 'Ambiente interior seguro',
-      description: 'Mantén ventanas cerradas, usa purificadores de aire si es posible, y evita actividades que generen contaminación interior.',
+      title: 'Monitoreo médico estricto',
+      description: 'Ante dolor torácico, tos persistente o dificultad aguda para respirar, acude a emergencias médicas. Los niveles actuales pueden desencadenar crisis agudas.',
     },
   ],
 };

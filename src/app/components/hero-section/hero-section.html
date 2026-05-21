@@ -14,17 +14,17 @@
 
     <!-- Content -->
     <div class="flex-1 text-center lg:text-left">
-      <h1 class="text-4xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+      <h1 class="text-4xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
         ¿Tu entorno está afectando tu salud?
       </h1>
-      <p class="text-lg lg:text-xl text-gray-600 mb-8 leading-relaxed max-w-2xl">
+      <p class="text-lg lg:text-xl text-gray-600 dark:text-slate-300 mb-8 leading-relaxed max-w-2xl">
         Analiza los riesgos ambientales y de salud en tu ubicación. Obtén información sobre
         la calidad del aire, condiciones climáticas y riesgos de salud pública basados en
         datos científicos en tiempo real.
       </p>
       <button
         (click)="onAnalyze()"
-        class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+        class="inline-flex items-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:from-emerald-600 hover:to-teal-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
       >
         <lucide-icon [img]="Leaf" class="w-5 h-5" />
         Analizar mi ubicación

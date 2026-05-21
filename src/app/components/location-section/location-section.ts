@@ -29,21 +29,21 @@ export class LocationSectionComponent implements AfterViewInit, OnDestroy {
   private marker!: L.Marker;
 
   readonly cities: City[] = [
-    { name: 'Bogotá, Colombia', label: '🏙️ Bogotá' },
-    { name: 'Medellín, Colombia', label: '🌸 Medellín' },
-    { name: 'Cali, Colombia', label: '💃 Cali' },
-    { name: 'Barranquilla, Colombia', label: '🎉 Barranquilla' },
-    { name: 'Cartagena, Colombia', label: '🏖️ Cartagena' },
-    { name: 'Manizales, Colombia', label: '☕ Manizales' },
-    { name: 'Pereira, Colombia', label: '🌿 Pereira' },
-    { name: 'Bucaramanga, Colombia', label: '🌄 Bucaramanga' },
-    { name: 'Santa Marta, Colombia', label: '🏝️ Santa Marta' },
-    { name: 'Cúcuta, Colombia', label: '🌡️ Cúcuta' },
-    { name: 'Ibagué, Colombia', label: '🎵 Ibagué' },
-    { name: 'Pasto, Colombia', label: '🌋 Pasto' },
-    { name: 'Villavicencio, Colombia', label: '🐊 Villavicencio' },
-    { name: 'Montería, Colombia', label: '🐄 Montería' },
-    { name: 'Armenia, Colombia', label: '☕ Armenia' },
+    { name: 'Bogotá, Colombia', label: 'Bogotá' },
+    { name: 'Medellín, Colombia', label: 'Medellín' },
+    { name: 'Cali, Colombia', label: 'Cali' },
+    { name: 'Barranquilla, Colombia', label: 'Barranquilla' },
+    { name: 'Cartagena, Colombia', label: 'Cartagena' },
+    { name: 'Manizales, Colombia', label: 'Manizales' },
+    { name: 'Pereira, Colombia', label: 'Pereira' },
+    { name: 'Bucaramanga, Colombia', label: 'Bucaramanga' },
+    { name: 'Santa Marta, Colombia', label: 'Santa Marta' },
+    { name: 'Cúcuta, Colombia', label: 'Cúcuta' },
+    { name: 'Ibagué, Colombia', label: 'Ibagué' },
+    { name: 'Pasto, Colombia', label: 'Pasto' },
+    { name: 'Villavicencio, Colombia', label: 'Villavicencio' },
+    { name: 'Montería, Colombia', label: 'Montería' },
+    { name: 'Armenia, Colombia', label: 'Armenia' },
   ];
 
   ngAfterViewInit(): void {

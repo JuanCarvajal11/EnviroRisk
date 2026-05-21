@@ -1,4 +1,4 @@
-<section class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white">
+<section class="container mx-auto px-6 py-16 lg:py-24 bg-gradient-to-b from-slate-50 to-white dark:from-slate-950 dark:to-slate-900 transition-colors duration-300">
   <div class="max-w-4xl mx-auto">
 
     <!-- Header -->
@@ -6,56 +6,56 @@
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 mb-4">
         <lucide-icon [img]="Info" class="w-8 h-8 text-white" />
       </div>
-      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
         ¿Cómo funciona este análisis?
       </h2>
     </div>
 
     <!-- Main Card -->
-    <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 mb-8 transition-colors duration-300">
       <div class="prose prose-lg max-w-none">
-        <p class="text-gray-700 leading-relaxed mb-6">
+        <p class="text-gray-700 dark:text-slate-300 leading-relaxed mb-6">
           Nuestro sistema recopila y analiza datos en tiempo real de múltiples fuentes públicas
           confiables para evaluar los riesgos ambientales y de salud en tu ubicación. Utilizamos
           APIs especializadas que proporcionan información sobre:
         </p>
 
         <div class="grid md:grid-cols-3 gap-6 my-8">
-          <!-- OpenAQ -->
+          <!-- Open-Meteo Air Quality -->
           <div class="flex flex-col items-center text-center">
-            <div class="p-3 rounded-xl bg-blue-50 mb-3">
-              <lucide-icon [img]="Database" class="w-6 h-6 text-blue-600" />
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 mb-3">
+              <lucide-icon [img]="Database" class="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
-            <h4 class="font-semibold text-gray-900 mb-2">OpenAQ</h4>
-            <p class="text-sm text-gray-600">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Open-Meteo Air Quality</h4>
+            <p class="text-sm text-gray-600 dark:text-slate-400">
               Datos de calidad del aire y contaminación atmosférica
             </p>
           </div>
 
           <!-- Open-Meteo -->
           <div class="flex flex-col items-center text-center">
-            <div class="p-3 rounded-xl bg-blue-50 mb-3">
-              <lucide-icon [img]="TrendingUp" class="w-6 h-6 text-blue-600" />
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 mb-3">
+              <lucide-icon [img]="TrendingUp" class="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
-            <h4 class="font-semibold text-gray-900 mb-2">Open-Meteo</h4>
-            <p class="text-sm text-gray-600">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">Open-Meteo</h4>
+            <p class="text-sm text-gray-600 dark:text-slate-400">
               Información meteorológica y condiciones climáticas
             </p>
           </div>
 
           <!-- disease.sh -->
           <div class="flex flex-col items-center text-center">
-            <div class="p-3 rounded-xl bg-blue-50 mb-3">
-              <lucide-icon [img]="Activity" class="w-6 h-6 text-blue-600" />
+            <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-900/30 mb-3">
+              <lucide-icon [img]="Activity" class="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
-            <h4 class="font-semibold text-gray-900 mb-2">disease.sh</h4>
-            <p class="text-sm text-gray-600">
+            <h4 class="font-semibold text-gray-900 dark:text-white mb-2">disease.sh</h4>
+            <p class="text-sm text-gray-600 dark:text-slate-400">
               Estadísticas de salud pública y epidemiología
             </p>
           </div>
         </div>
 
-        <p class="text-gray-700 leading-relaxed">
+        <p class="text-gray-700 dark:text-slate-300 leading-relaxed">
           Los datos se procesan mediante algoritmos científicamente validados que correlacionan
           factores ambientales con indicadores de salud pública, generando una evaluación integral
           del riesgo en tu área.
@@ -63,41 +63,92 @@
       </div>
     </div>
 
+    <!-- Glossary -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 mb-8 transition-colors duration-300">
+      <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 text-center">
+        Glosario de Indicadores (Calidad del Aire)
+      </h3>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+          <h4 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-2">
+            <span class="text-blue-600 dark:text-blue-400">PM2.5</span> Material Particulado Fino
+          </h4>
+          <p class="text-sm text-gray-600 dark:text-slate-300">
+            Partículas minúsculas menores a 2.5 micras de diámetro. Provienen de emisiones de vehículos, humo e industria. Debido a su diminuto tamaño, pueden penetrar profundamente en los pulmones y pasar al torrente sanguíneo, siendo altamente peligrosas.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+          <h4 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-2">
+            <span class="text-blue-600 dark:text-blue-400">PM10</span> Material Particulado
+          </h4>
+          <p class="text-sm text-gray-600 dark:text-slate-300">
+            Partículas con diámetro menor a 10 micras. Incluyen polvo, polen y moho. Aunque son más grandes que el PM2.5, siguen siendo lo suficientemente pequeñas para inhalarse y causar irritación respiratoria o alergias crónicas.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+          <h4 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-2">
+            <span class="text-blue-600 dark:text-blue-400">CO</span> Monóxido de Carbono
+          </h4>
+          <p class="text-sm text-gray-600 dark:text-slate-300">
+            Gas incoloro, inodoro y altamente tóxico producido por la combustión incompleta (ej. motores de coches o estufas de gas). En exteriores, contribuye al smog fotoquímico; en altas concentraciones afecta el transporte de oxígeno en la sangre.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-700">
+          <h4 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-2">
+            <span class="text-blue-600 dark:text-blue-400">NO2</span> Dióxido de Nitrógeno
+          </h4>
+          <p class="text-sm text-gray-600 dark:text-slate-300">
+            Gas corrosivo emitido principalmente por el tráfico rodado (especialmente diésel) y centrales eléctricas. Es uno de los principales responsables de la lluvia ácida y causa inflamación significativa de las vías respiratorias.
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- Risk Legend -->
-    <div class="bg-white rounded-2xl shadow-xl p-8">
-      <h3 class="text-2xl font-semibold text-gray-900 mb-6 text-center">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 transition-colors duration-300">
+      <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-6 text-center">
         Interpretación de Niveles de Riesgo
       </h3>
 
       <div class="space-y-4">
         <!-- Verde -->
-        <div class="flex items-start gap-4 p-4 rounded-xl bg-emerald-50 border-l-4 border-emerald-500">
-          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-emerald-500 mt-1"></div>
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border-l-4 border-emerald-500">
+          <div class="flex-shrink-0 mt-1">
+            <lucide-icon [img]="CheckCircle" class="w-5 h-5 text-emerald-500" />
+          </div>
           <div>
-            <h4 class="font-semibold text-emerald-900 mb-1">Verde = Bajo</h4>
-            <p class="text-emerald-800 text-sm">
+            <h4 class="font-semibold text-emerald-900 dark:text-emerald-300 mb-1">Verde = Bajo</h4>
+            <p class="text-emerald-800 dark:text-emerald-400 text-sm">
               Condiciones favorables. No se requieren precauciones especiales. Seguro para toda la población.
             </p>
           </div>
         </div>
 
         <!-- Amarillo -->
-        <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 border-l-4 border-amber-500">
-          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-amber-500 mt-1"></div>
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/30 border-l-4 border-amber-500">
+          <div class="flex-shrink-0 mt-1">
+            <lucide-icon [img]="AlertCircle" class="w-5 h-5 text-amber-500" />
+          </div>
           <div>
-            <h4 class="font-semibold text-amber-900 mb-1">Amarillo = Medio</h4>
-            <p class="text-amber-800 text-sm">
+            <h4 class="font-semibold text-amber-900 dark:text-amber-300 mb-1">Amarillo = Medio</h4>
+            <p class="text-amber-800 dark:text-amber-400 text-sm">
               Precaución moderada. Grupos sensibles deben limitar actividades prolongadas al exterior.
             </p>
           </div>
         </div>
 
         <!-- Rojo -->
-        <div class="flex items-start gap-4 p-4 rounded-xl bg-red-50 border-l-4 border-red-500">
-          <div class="flex-shrink-0 w-4 h-4 rounded-full bg-red-500 mt-1"></div>
+        <div class="flex items-start gap-4 p-4 rounded-xl bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500">
+          <div class="flex-shrink-0 mt-1">
+            <lucide-icon [img]="AlertTriangle" class="w-5 h-5 text-red-500" />
+          </div>
           <div>
-            <h4 class="font-semibold text-red-900 mb-1">Rojo = Alto</h4>
-            <p class="text-red-800 text-sm">
+            <h4 class="font-semibold text-red-900 dark:text-red-300 mb-1">Rojo = Alto</h4>
+            <p class="text-red-800 dark:text-red-400 text-sm">
               Riesgo significativo. Toda la población debe evitar exposición prolongada. Consultar recomendaciones de salud.
             </p>
           </div>
